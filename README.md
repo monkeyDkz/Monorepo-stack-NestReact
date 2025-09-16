@@ -1,72 +1,79 @@
-# Stack NestJS React PostgreSQL Docker
+# Monorepo Stack NestJS React PostgreSQL Docker
 
 ## Description
 
-This project is a full-stack application built with the following technologies:
+Ce projet est une application full-stack organisée en monorepo, utilisant :
 
-- **Backend**: [NestJS](https://nestjs.com/) - A progressive Node.js framework for building efficient and scalable server-side applications.
-- **Frontend**: [React](https://reactjs.org/) - A JavaScript library for building user interfaces.
-- **Database**: [PostgreSQL](https://www.postgresql.org/) - A powerful, open-source object-relational database system.
-- **Containerization**: [Docker](https://www.docker.com/) - Used to containerize both the frontend and backend applications, with a `docker-compose.yml` file at the root of the project for orchestration.
+- **Backend** : [NestJS](https://nestjs.com/) – Framework Node.js modulaire et scalable.
+- **Frontend Web** : [React](https://reactjs.org/) – Interface utilisateur dynamique.
+- **Frontend Mobile** : [React Native](https://reactnative.dev/) – (à venir)
+- **Database** : [PostgreSQL](https://www.postgresql.org/) – Base de données relationnelle robuste.
+- **Containerisation** : [Docker](https://www.docker.com/) – Orchestration via `docker-compose.yml`.
 
 ## Features
 
-- **User Authentication**:
-    - User registration and login system.
-    - Secure password storage using hashing.
-    - JWT-based authentication for secure API access.
+- **Authentification utilisateur** :
+    - Inscription et connexion.
+    - Stockage sécurisé des mots de passe (hash).
+    - Authentification JWT pour l’API.
 
-- **Frontend**:
-    - Built with React for a dynamic and responsive user interface.
-    - Communicates with the backend API for user authentication and data management.
+- **Frontend** :
+    - React pour le web.
+    - Communication avec l’API backend pour l’authentification et la gestion des données.
 
-- **Backend**:
-    - Developed using NestJS for a modular and maintainable architecture.
-    - RESTful API endpoints for user management and authentication.
+- **Backend** :
+    - NestJS pour une architecture modulaire.
+    - Endpoints RESTful pour la gestion des utilisateurs et l’authentification.
 
-- **Database**:
-    - PostgreSQL database for storing user data and other application-related information.
+- **Database** :
+    - PostgreSQL pour stocker les données utilisateurs et applicatives.
 
-- **Dockerized Environment**:
-    - Dockerfile for both frontend and backend applications.
-    - `docker-compose.yml` for easy setup and orchestration of the entire stack.
+- **Monorepo & partage de code** :
+    - Packages partagés : composants UI, types, helpers, configuration.
 
-## Prerequisites
+- **Dockerized Environment** :
+    - Dockerfile pour chaque app.
+    - `docker-compose.yml` pour lancer toute la stack.
 
-- [Docker](https://www.docker.com/get-started) installed on your machine.
-- Basic knowledge of Docker and Docker Compose.
+## Prérequis
+
+- [Docker](https://www.docker.com/get-started) installé sur votre machine.
 
 ## Getting Started
 
-1. Clone the repository:
-     ```bash
-     git clone git@github.com:monkeyDkz/Stack-nestjs-react.git
-     cd StackEEMI
-     ```
+1. Clonez le repo :
+    ```bash
+    git clone git@github.com:monkeyDkz/Monorepo-stack-NestReact.git
+    cd Monorepo-stack-NestReact
+    ```
 
-2. Start the application using Docker Compose:
-     ```bash
-     docker-compose up --build
-     ```
+2. Lancez l’application avec Docker Compose :
+    ```bash
+    docker compose up --build
+    ```
 
-3. Access the application:
-     - Frontend: `http://localhost:3000`
-     - Backend API: `http://localhost:5000`
+3. Accédez à l’application :
+    - Frontend web : [http://localhost:5173](http://localhost:5173)
+    - Backend API : [http://localhost:3000](http://localhost:3000)
 
-## Project Structure
+## Structure du projet
 
 ```
-StackEEMI/
-├── backend/          # NestJS backend application
-│   ├── Dockerfile
-│   └── src/
-├── frontend/         # React frontend application
-│   ├── Dockerfile
-│   └── src/
+monorepo/
+├── apps/
+│   ├── web/           # React frontend
+│   ├── mobile/        # React Native app (à venir)
+│   └── api/           # NestJS backend
+├── packages/
+│   ├── ui/            # Composants React partagés
+│   ├── config/        # Fichiers de configuration
+│   ├── types/         # Types/DTO partagés
+│   └── utils/         # Helpers
 ├── docker-compose.yml
+├── .env
 └── README.md
 ```
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Ce projet est sous licence [MIT](LICENSE).
